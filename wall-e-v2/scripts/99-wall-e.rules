@@ -1,0 +1,9 @@
+# Stable names for the four USB serial devices.  Copy to /etc/udev/rules.d/99-wall-e.rules, then:
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Find each board's serial number:   udevadm info -a -n /dev/ttyUSB0 | grep -E "serial|idVendor|idProduct"
+# Replace the placeholders. If two boards have NO serial (identical CP2102/CH340 chips), match the USB PORT instead:
+#   SUBSYSTEM=="tty", KERNELS=="1-2.3", SYMLINK+="wall-e-arm"       (KERNELS = the port path from `udevadm info`)
+SUBSYSTEM=="tty", ATTRS{serial}=="REPLACE_WHEEL_ESP32_SERIAL", SYMLINK+="wall-e-motor"
+SUBSYSTEM=="tty", ATTRS{serial}=="REPLACE_ARM_ESP32_SERIAL",   SYMLINK+="wall-e-arm"
+SUBSYSTEM=="tty", ATTRS{serial}=="REPLACE_FACE_ESP32_SERIAL",  SYMLINK+="wall-e-face"
+SUBSYSTEM=="tty", ATTRS{serial}=="REPLACE_MEGA_SERIAL",        SYMLINK+="wall-e-mega"

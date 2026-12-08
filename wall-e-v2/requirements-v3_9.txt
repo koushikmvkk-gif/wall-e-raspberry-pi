@@ -1,0 +1,6 @@
+# new in v3.9 (install inside the venv):   pip install -r requirements-v3_9.txt
+requests               # Telegram (already installed with ultralytics)
+adafruit-blinka        # DHT22 pin access
+adafruit-circuitpython-dht
+smbus2                 # ADS1115 (MQ-2 analog) over I2C
+gpiozero               # optional MQ-2 digital pin / buzzer

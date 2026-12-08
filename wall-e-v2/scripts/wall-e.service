@@ -1,0 +1,19 @@
+# WALL-E auto-start: sends the "I am online" Telegram message every time the Pi is powered on.
+# Installed (with the placeholders filled in) by  sudo bash scripts/install_service.sh
+[Unit]
+Description=WALL-E robot
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+Environment=PYTHONUNBUFFERED=1
+Environment=XDG_RUNTIME_DIR=/run/user/__UID__
+ExecStart=__PYTHON__ wall_e_main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
